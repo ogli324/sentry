@@ -24,6 +24,17 @@ jobs:
           java-version: "17"
           cache: gradle
 
+      - name: Set up Android NDK
+        shell: bash
+        run: |
+          NDK_VER="$(sed -n "s/^[[:space:]]*ndkVersion[[:space:]]*['\"]\\([^'\"]*\\)['\"].*/\\1/p" app/build.gradle | head -1)"
+          if [ -z "$NDK_VER" ]; then
+            echo "::error::Could not parse ndkVersion from app/build.gradle"
+            exit 1
+          fi
+          echo "Installing NDK $NDK_VER via sdkmanager..."
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VER" || true
+
       - name: Prepare signing keystore
         shell: bash
         run: |

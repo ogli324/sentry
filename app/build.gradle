@@ -20,6 +20,7 @@ def getReleaseSignatureSha256() {
 android {
     namespace 'anti.rusda'
     compileSdk 36
+    ndkVersion '26.1.10909125'
 
     defaultConfig {
         applicationId "anti.rusda"
